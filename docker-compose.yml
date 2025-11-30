@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: car-diagnosis-api
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-mistral:7b}
+      - PYTHONUNBUFFERED=1
+    # If running Ollama in Docker, you may need to connect to host or another service
+    # For local Ollama, use host.docker.internal on Windows/Mac or host network mode on Linux
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - car-diagnosis-network
+
+  ui:
+    image: streamlit/streamlit:latest
+    container_name: car-diagnosis-ui
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./ui:/home/app/ui
+      - ./data:/home/app/data:ro
+    environment:
+      - API_HOST=http://api:8000
+    command: streamlit run ui/streamlit_app.py --server.port 8501 --server.headless true --server.address 0.0.0.0
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - car-diagnosis-network
+
+networks:
+  car-diagnosis-network:
+    driver: bridge

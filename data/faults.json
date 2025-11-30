@@ -1,0 +1,102 @@
+[
+  {
+    "id": "brake_wear",
+    "title": "Brake pad wear / rotor damage",
+    "symptom_keywords": [
+      "squeal",
+      "squeaking",
+      "grinding",
+      "metal scraping",
+      "brake noise",
+      "low brake performance"
+    ],
+    "possible_causes": [
+      "Worn brake pads",
+      "Damaged brake rotor",
+      "Brake dust buildup",
+      "Caliper issue"
+    ],
+    "severity": "High",
+    "safe_to_drive": "Not safe",
+    "repair_estimate_eur": "80-400",
+    "notes": "Grinding metal noises often indicate pad material worn through and rotor contact; stop driving immediately."
+  },
+  {
+    "id": "overheating",
+    "title": "Engine overheating / coolant loss",
+    "symptom_keywords": [
+      "overheat",
+      "high temp",
+      "coolant smell",
+      "steam",
+      "temperature warning",
+      "engine hot"
+    ],
+    "possible_causes": [
+      "Coolant leak",
+      "Failed thermostat",
+      "Radiator blockage",
+      "Water pump failure"
+    ],
+    "severity": "High",
+    "safe_to_drive": "Not safe",
+    "repair_estimate_eur": "150-1200",
+    "notes": "If steam or temperature warning is present, pull over, stop engine, call mechanic or tow."
+  },
+  {
+    "id": "battery_low",
+    "title": "Weak battery / charging system",
+    "symptom_keywords": [
+      "no start",
+      "clicking",
+      "battery light",
+      "dim lights",
+      "dead battery"
+    ],
+    "possible_causes": ["Old battery", "Alternator failure", "Parasitic drain"],
+    "severity": "Moderate",
+    "safe_to_drive": "Depends - may stall",
+    "repair_estimate_eur": "50-300",
+    "notes": "If car starts but electronics are weak, replace battery or test alternator soon."
+  },
+  {
+    "id": "vibration_wheel",
+    "title": "Wheel imbalance / suspension",
+    "symptom_keywords": [
+      "vibration",
+      "shake",
+      "steering wobble",
+      "shudder at speed",
+      "pulling to one side"
+    ],
+    "possible_causes": [
+      "Wheel imbalance",
+      "Worn tie rod",
+      "Wheel bearing",
+      "Alignment issue"
+    ],
+    "severity": "Moderate",
+    "safe_to_drive": "Usually safe at low speeds",
+    "repair_estimate_eur": "50-350",
+    "notes": "Persistent vibration at specific speeds often indicates wheel balance or alignment issue."
+  },
+  {
+    "id": "smell_burning_oil",
+    "title": "Oil leak / burning oil",
+    "symptom_keywords": [
+      "burning smell",
+      "oil smell",
+      "blue smoke",
+      "smell of burning oil"
+    ],
+    "possible_causes": [
+      "Oil leak onto exhaust",
+      "Valve seal leak",
+      "Head gasket issue"
+    ],
+    "severity": "High",
+    "safe_to_drive": "Not safe if smoke present",
+    "repair_estimate_eur": "200-1500",
+    "notes": "Blue smoke or strong oil burning smell may indicate oil burning — risk of fire or engine damage."
+  }
+]

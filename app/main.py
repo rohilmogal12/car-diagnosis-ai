@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 load_dotenv()
 
 
-app = FastAPI(title="Car Fault Diagnosis Assistant")
+app = FastAPI(title="MotorSage AI")
 
 # Thread pool for running synchronous LLM calls
 executor = ThreadPoolExecutor(max_workers=2)
@@ -57,7 +57,7 @@ async def diagnose(req: DiagnosisRequest):
 
 @app.get("/")
 def root():
-    return {"status":"ok","message":"Car Fault Diagnosis Assistant"}
+    return {"status":"ok","message":"MotorSage AI"}
 
 @app.get("/health")
 async def health():

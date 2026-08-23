@@ -1,4 +1,4 @@
-# Car Fault Diagnosis Assistant
+# MotorSage AI
 
 Hybrid LLM + Rule-based diagnostic assistant for car faults. Accepts free-text symptom descriptions and returns probable issues, severity, safety guidance and recommended actions.
 

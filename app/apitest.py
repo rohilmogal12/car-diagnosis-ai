@@ -17,10 +17,10 @@ try:
         model_names = [m.get("name", "") for m in models]
         print(f"Ollama is running. Available models: {model_names}")
         if ollama_model in model_names:
-            print(f"✓ Model '{ollama_model}' is available")
+            print(f"Model '{ollama_model}' is available")
         else:
-            print(f"✗ Model '{ollama_model}' not found. Pull it with: ollama pull {ollama_model}")
+            print(f"Model '{ollama_model}' not found. Pull it with: ollama pull {ollama_model}")
     else:
         print(f"Ollama returned status code: {response.status_code}")
 except Exception as e:
-    print(f"✗ Cannot connect to Ollama: {e}")
+    print(f"Cannot connect to Ollama: {e}")

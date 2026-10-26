@@ -11,8 +11,7 @@ load_dotenv()
 API_HOST = os.getenv("API_HOST", "http://localhost:8000")
 
 st.set_page_config(
-    page_title="MotorSage AI — Fault Diagnosis",
-    page_icon="🚗",
+    page_title="Vehicle Diagnosis using local LLM",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -22,7 +21,7 @@ st.set_page_config(
 # ---------------------------------------------------------------------------
 CSS = """
 <style>
-.motorsage-hero {
+.app-hero {
     background: linear-gradient(135deg, #1f2a44 0%, #2c3e6b 45%, #e74c3c 120%);
     color: #ffffff;
     padding: 2.2rem 2.4rem;
@@ -30,18 +29,18 @@ CSS = """
     margin-bottom: 1.2rem;
     box-shadow: 0 10px 30px rgba(28, 40, 64, 0.25);
 }
-.motorsage-hero h1 {
+.app-hero h1 {
     font-size: 2.4rem;
     margin: 0 0 0.4rem 0;
     color: #ffffff;
     letter-spacing: 0.5px;
 }
-.motorsage-hero p {
+.app-hero p {
     margin: 0;
     color: #dbe2f0;
     font-size: 1.05rem;
 }
-.motorsage-hero .chip {
+.app-hero .chip {
     display: inline-block;
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -106,7 +105,7 @@ CSS = """
     white-space: pre-line;
 }
 
-.motorsage-footer {
+.app-footer {
     text-align: center;
     color: #9aa5b1;
     font-size: 0.85rem;
@@ -154,7 +153,7 @@ def issue_card(issue):
     notes = html.escape(str(issue.get("notes", "")))
     return f"""
     <div class="issue-card {side}">
-        <div class="issue-title">🔧 {title}</div>
+        <div class="issue-title">{title}</div>
         <div>
             {severity_badge(issue.get('severity', 'Unknown'))}
             {safety_badge(issue.get('safe_to_drive', 'Unknown'))}
@@ -179,7 +178,7 @@ def render_results(data):
     sev = data.get("overall_severity", "Unknown")
     safety = data.get("overall_safety", "Unknown")
 
-    st.markdown("## 📋 Diagnosis report")
+    st.markdown("## Diagnosis report")
 
     lo, hi = parse_repair_range(issues)
     c1, c2, c3, c4 = st.columns(4)
@@ -188,7 +187,7 @@ def render_results(data):
     c3.metric("Issues matched", len(issues))
     c4.metric("Est. repair (€)", f"{lo}–{hi}" if lo is not None else "—")
 
-    st.markdown("### 🔎 Extracted symptoms")
+    st.markdown("### Extracted symptoms")
     symptoms = data.get("extracted_symptoms") or []
     if symptoms:
         chips = " ".join(badge(s, "blue") for s in symptoms)
@@ -196,7 +195,7 @@ def render_results(data):
     else:
         st.caption("No keywords were extracted.")
 
-    st.markdown("### 🧩 Matched issues")
+    st.markdown("### Matched issues")
     if issues:
         for mi in issues:
             st.markdown(issue_card(mi), unsafe_allow_html=True)
@@ -210,7 +209,7 @@ def render_results(data):
     else:
         st.info("No known fault matched. The assistant may still give general advice below.")
 
-    st.markdown("### 💬 Assistant explanation")
+    st.markdown("### Assistant explanation")
     explanation = data.get("llm_explanation", "") or ""
     if explanation and not explanation.lower().startswith("llm not configured"):
         st.markdown(f'<div class="llm-box">{html.escape(explanation)}</div>', unsafe_allow_html=True)
@@ -223,16 +222,16 @@ def render_results(data):
 # Sidebar
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## 🧰 Quick start")
+    st.markdown("## Quick start")
     st.caption(f"API endpoint: `{API_HOST}`")
 
     st.markdown("### Try an example")
     examples = {
-        "🛑 Brakes grinding": "loud grinding sound when braking, car pulls left",
-        "♨️ Engine overheating": "engine temperature rising and steam coming from the hood",
-        "🔋 No start / weak battery": "car won't start, just a clicking sound and dim lights",
-        "🛞 Wheel vibration": "steering wheel shakes and vibrates at highway speed",
-        "🔥 Burning oil smell": "strong burning oil smell and blue smoke from the exhaust",
+        "Brakes grinding": "loud grinding sound when braking, car pulls left",
+        "Engine overheating": "engine temperature rising and steam coming from the hood",
+        "No start / weak battery": "car won't start, just a clicking sound and dim lights",
+        "Wheel vibration": "steering wheel shakes and vibrates at highway speed",
+        "Burning oil smell": "strong burning oil smell and blue smoke from the exhaust",
     }
     for label, sample in examples.items():
         if st.button(label, width="stretch"):
@@ -240,7 +239,7 @@ with st.sidebar:
 
     st.divider()
     st.markdown("### Backend status")
-    if st.button("🔌 Check backend", width="stretch"):
+    if st.button("Check backend", width="stretch"):
         try:
             h = requests.get(API_HOST + "/health", timeout=15).json()
             if h.get("ollama_ready"):
@@ -258,13 +257,13 @@ with st.sidebar:
 # ---------------------------------------------------------------------------
 st.markdown(
     """
-    <div class="motorsage-hero">
-        <h1>🚗 MotorSage AI</h1>
+    <div class="app-hero">
+        <h1>Vehicle Diagnosis using local LLM</h1>
         <p>Describe what's wrong with your car — get instant fault matching, severity &amp; safety guidance, plus an AI-written explanation.</p>
         <div>
-            <span class="chip">⚙️ Rule-based matching</span>
-            <span class="chip">🧠 Local LLM (Ollama)</span>
-            <span class="chip">🛡️ Safety first</span>
+            <span class="chip">Rule-based matching</span>
+            <span class="chip">Local LLM (Ollama)</span>
+            <span class="chip">Safety first</span>
         </div>
     </div>
     """,
@@ -292,7 +291,7 @@ with st.form("diag"):
         year_input = st.text_input("Year", placeholder="2018")
 
     submitted = st.form_submit_button(
-        "🔍 Diagnose my car", width="stretch", type="primary"
+        "Diagnose my car", width="stretch", type="primary"
     )
 
 # ---------------------------------------------------------------------------
@@ -312,20 +311,20 @@ if submitted:
 
         result = None
         error = None
-        with st.status("🔬 Diagnosing your car...", expanded=True) as status:
+        with st.status("Diagnosing your car...", expanded=True) as status:
             st.write("Extracting symptoms and matching against the fault database…")
             try:
                 r = requests.post(API_HOST + "/diagnose", json=payload, timeout=180)
             except Exception as e:
                 error = str(e)
-                status.update(label="❌ Diagnosis failed", state="error", expanded=True)
+                status.update(label="Diagnosis failed", state="error", expanded=True)
             else:
                 if r.status_code != 200:
                     error = f"API error {r.status_code}: {r.text}"
-                    status.update(label=f"⚠️ API error {r.status_code}", state="error", expanded=True)
+                    status.update(label=f"API error {r.status_code}", state="error", expanded=True)
                 else:
                     result = r.json()
-                    status.update(label="✅ Diagnosis complete", state="complete", expanded=False)
+                    status.update(label="Diagnosis complete", state="complete", expanded=False)
 
         if error:
             st.error("Failed to call API: " + error)
@@ -336,6 +335,6 @@ if submitted:
 # Footer
 # ---------------------------------------------------------------------------
 st.markdown(
-    '<div class="motorsage-footer">MotorSage AI — for guidance only. Always consult a qualified mechanic for serious issues.</div>',
+    '<div class="app-footer">Vehicle Diagnosis using local LLM — for guidance only. Always consult a qualified mechanic for serious issues.</div>',
     unsafe_allow_html=True,
 )

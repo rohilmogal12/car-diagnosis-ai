@@ -1,26 +1,26 @@
-# 🚗 MotorSage AI
+# Vehicle Diagnosis using local LLM
 
-**MotorSage AI** is a hybrid **LLM + rule-based** diagnostic assistant for car faults. It accepts free-text symptom descriptions and returns probable issues, severity ratings, safety guidance, repair estimates and recommended actions.
+**Vehicle Diagnosis using local LLM** is a hybrid **LLM + rule-based** diagnostic assistant for car faults. It accepts free-text symptom descriptions and returns probable issues, severity ratings, safety guidance, repair estimates and recommended actions.
 
 Instead of relying on a cloud LLM, the rule-based engine does the heavy lifting of matching symptoms against a curated fault knowledge base, while a **locally-run** LLM (Mistral-7B via Ollama) generates human-readable explanations — so your data never leaves your machine.
 
 ---
 
-## ✨ Features
+## Features
 
-- 🧠 **Hybrid architecture** — rule-based matching (fast, deterministic) + local LLM (natural-language explanations)
-- 🔎 **Symptom keyword extraction** — light-weight spaCy tokenizer with a curated symptom vocabulary
-- 📚 **Curated faults knowledge base** — JSON-backed fault database (5 fault categories out of the box)
-- 🛡️ **Safety-first aggregation** — severity and "safe to drive" rolled up across all matched issues
-- 💶 **Repair estimates** — per-fault estimated repair cost ranges (EUR)
-- 🧠 **Local LLM (Mistral-7B)** — runs via [Ollama](https://ollama.ai), fully offline after model download
-- 🖥️ **Streamlit demo UI** — polished, responsive diagnostic front-end
-- 🐳 **Dockerized** — multi-stage build, non-root container, health checks, Compose orchestration
-- 🔌 **REST API** — FastAPI with automatic OpenAPI docs
+- **Hybrid architecture** — rule-based matching (fast, deterministic) + local LLM (natural-language explanations)
+- **Symptom keyword extraction** — light-weight spaCy tokenizer with a curated symptom vocabulary
+- **Curated faults knowledge base** — JSON-backed fault database (5 fault categories out of the box)
+- **Safety-first aggregation** — severity and "safe to drive" rolled up across all matched issues
+- **Repair estimates** — per-fault estimated repair cost ranges (EUR)
+- **Local LLM (Mistral-7B)** — runs via [Ollama](https://ollama.ai), fully offline after model download
+- **Streamlit demo UI** — polished, responsive diagnostic front-end
+- **Dockerized** — multi-stage build, non-root container, health checks, Compose orchestration
+- **REST API** — FastAPI with automatic OpenAPI docs
 
 ---
 
-## 🧭 How it works
+## How it works
 
 ```
  User text
@@ -54,7 +54,7 @@ Instead of relying on a cloud LLM, the rule-based engine does the heavy lifting 
 
 ---
 
-## 🧰 Tech stack
+## Tech stack
 
 | Layer     | Technology |
 |-----------|------------|
@@ -68,7 +68,7 @@ Instead of relying on a cloud LLM, the rule-based engine does the heavy lifting 
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 ### Option 1: Docker (Recommended)
 
@@ -139,7 +139,7 @@ docker-compose down
 
 ---
 
-## 🔌 API reference
+## API reference
 
 ### `POST /diagnose`
 
@@ -159,11 +159,11 @@ Submit a symptom description and receive a full diagnostic report.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `text` | string | ✅ | Free-text symptom description |
-| `car_make` | string | ❌ | Vehicle make |
-| `car_model` | string | ❌ | Vehicle model |
-| `year` | int | ❌ | Model year |
-| `prefer_metric` | bool | ❌ | Reserved for metric/imperial preference (default `true`) |
+| `text` | string | | Free-text symptom description |
+| `car_make` | string | | Vehicle make |
+| `car_model` | string | | Vehicle model |
+| `year` | int | | Model year |
+| `prefer_metric` | bool | | Reserved for metric/imperial preference (default `true`) |
 
 **Response** (`DiagnosisResponse`):
 
@@ -210,7 +210,7 @@ Simple liveness endpoint.
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 Configuration is via environment variables (see `.env.example`):
 
@@ -222,7 +222,7 @@ Configuration is via environment variables (see `.env.example`):
 
 ---
 
-## 📚 Fault knowledge base
+## Fault knowledge base
 
 Faults are defined in [`data/faults.json`](data/faults.json). Each entry contains:
 
@@ -253,7 +253,7 @@ To add a new fault, append an entry to `data/faults.json` — no code changes re
 
 ---
 
-## 📁 Project structure
+## Project structure
 
 ```
 car-diagnosis-ai/
@@ -281,7 +281,7 @@ car-diagnosis-ai/
 
 ---
 
-## ✅ Testing
+## Testing
 
 Run the test suite with:
 
@@ -291,7 +291,7 @@ pytest
 
 ---
 
-## 🛠️ Utilities
+## Utilities
 
 **Check Ollama connectivity** (useful before starting the API):
 
@@ -301,6 +301,6 @@ python app/apitest.py
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-MotorSage AI is for **guidance only** and is not a substitute for professional inspection. Always consult a qualified mechanic for serious or safety-critical issues.
+Vehicle Diagnosis using local LLM is for **guidance only** and is not a substitute for professional inspection. Always consult a qualified mechanic for serious or safety-critical issues.
